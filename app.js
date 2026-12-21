@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id), {layout,cells,key,shuffle}=Crossword, t
 let saved={};try{saved=JSON.parse(localStorage.getItem(store)||'{}')||{}}catch{}let history=saved.history||{}, p=null, map={}, values={}, done={}, assisted={}, missed={}, marks={}, active=0, pos=0, review=false, level=2, topic='Mixed', extra='', finished=false;
 let events=Array.isArray(saved.events)?saved.events:TrailProgress.migrate(history), bound=saved.bound||'', parentEvents=[], parentLoaded=false, exampleShown=false, seconds=0, lastTouch=0, cloudBusy=false, cloudTimer=0;
 let puzzleId='',totalSeconds=0,puzzleStarted=0,storageOK=false,view='home';
-const byId=new Map(WORDS.map(w=>[w.id,w]));history=TrailProgress.derive(events);
+const byId=new Map([...(globalThis.RETIRED_WORDS||[]),...WORDS].map(w=>[w.id,w]));history=TrailProgress.derive(events);
 function gameData(){return p?{p,values,done,assisted,missed,active,pos,review,level,topic,finished,puzzleId,totalSeconds,seconds,puzzleStarted,extra,exampleShown}:null}
 function persist(){try{localStorage.setItem(store,JSON.stringify({history,events,bound,game:gameData()}));storageOK=true;$('saveStatus').textContent='Progress saved on this device.'}catch{storageOK=false;$('saveStatus').textContent='Not saved: device storage is unavailable or full. Download a backup.'}return storageOK}
 function parentMode(){return TrailSync.session?.mode==='parent'}
